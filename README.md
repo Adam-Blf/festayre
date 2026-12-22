@@ -9,7 +9,7 @@
 <!-- adam-badges:end -->
 
 ![ci](https://github.com/Adam-Blf/festayre/actions/workflows/ci.yml/badge.svg)
-![version](https://img.shields.io/badge/version-0.13.2-15274b?style=flat-square)
+![version](https://img.shields.io/badge/version-0.14.0-15274b?style=flat-square)
 ![brand](https://img.shields.io/badge/brand-navy%20%2315274b%20rouge%20%23b80c1d-15274b?style=flat-square)
 ![stack](https://img.shields.io/badge/Next.js%2016-TypeScript-black?style=flat-square)
 ![pwa](https://img.shields.io/badge/PWA-installable-C8102E?style=flat-square)
@@ -76,7 +76,7 @@ Open-Meteo, tuiles OSM.
 npm install
 npm run dev        # http://localhost:3000
 npm test           # tests unitaires (geo + parsing Overpass)
-node scripts/e2e_community.mjs  # E2E communaute sur le vrai Supabase (.env.local requis)
+node scripts/e2e_community.mjs  # E2E communaute sur le vrai Supabase (.env.local ou fichier central)
 node scripts/e2e_sync.mjs       # E2E sync Festayre+ multi-appareils
 node scripts/e2e_group.mjs      # E2E groupe live (positions, RLS non-membres)
 node scripts/smoke_prod.mjs     # smoke HTTP de la prod (routes, headers, PWA)
@@ -93,6 +93,17 @@ observabilite, copier `.env.example` vers `.env.local` et remplir :
 | Stripe | https://dashboard.stripe.com/apikeys et /webhooks |
 | PostHog | https://eu.posthog.com, Settings, Project API key |
 | Sentry | https://sentry.io, Settings, Projects, Client Keys (DSN) |
+
+Les cles qui existent dans plusieurs projets portent le prefixe `FESTAYRE`
+pour rester uniques : `NEXT_PUBLIC_FESTAYRE_SUPABASE_URL`,
+`NEXT_PUBLIC_FESTAYRE_SUPABASE_ANON_KEY`, `FESTAYRE_SUPABASE_SERVICE_ROLE_KEY`,
+`FESTAYRE_STRIPE_SECRET_KEY`, `FESTAYRE_STRIPE_WEBHOOK_SECRET`.
+
+En local, `next.config.ts` et les scripts e2e (`scripts/load-env.mjs`)
+chargent aussi le fichier de secrets central `~/.secrets/projets.env` s'il
+existe (chemin modifiable par `CENTRAL_ENV_FILE`). Une variable deja definie,
+ou presente dans `.env.local`, n'est jamais ecrasee. Le fichier n'existe pas
+sur Vercel.
 
 Puis appliquer les migrations SQL : `supabase/migrations/0001_init.sql`
 `0002` a `0005` (SQL Editor Supabase, ou
@@ -120,6 +131,15 @@ flowchart TB
     FEAT --> SUPA
     PAGES --> API --> STRIPE
     API --> SUPA
+
+    classDef c0 fill:#2563eb,stroke:#1e3a8a,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#7c3aed,stroke:#4c1d95,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0891b2,stroke:#164e63,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#16a34a,stroke:#14532d,stroke-width:2px,color:#ffffff
+    class PWA c0
+    class PAGES c1
+    class FEAT,API c2
+    class OVER,SUPA,STRIPE c3
 ```
 
 
