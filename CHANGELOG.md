@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Security
+
+- Next.js updated to 16.5.3 and Sentry to 10.78.2, with patched transitive packages. No critical or high npm advisory left.
+
 ## [0.14.0] - 2026-10-09
 
 ### Changed
